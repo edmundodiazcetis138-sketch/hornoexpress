@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - El Hornito Express</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🍞 Admin Panel</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active" data-section="categorias">
+                    📂 Categorías
+                </a>
+                <a href="#" class="menu-item" data-section="productos">
+                    🥖 Productos
+                </a>
+                <a href="#" class="menu-item" data-section="clientes">
+                    👥 Clientes
+                </a>
+                <a href="/" class="menu-item">
+                    🏠 Volver a la Tienda
+                </a>
+                <a href="#" class="menu-item" id="btnLogoutAdmin">
+                    🚪 Cerrar Sesión
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="admin-header">
+                <h1 id="sectionTitle">Gestión de Categorías</h1>
+                <button id="btnAdd" class="btn-add">+ Agregar Nuevo</button>
+            </header>
+
+            <!-- Tabla de datos -->
+            <div class="table-container">
+                <table id="dataTable">
+                    <thead id="tableHead">
+                        <!-- Los encabezados se cargan dinámicamente -->
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Los datos se cargan dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Agregar/Editar -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Agregar</h2>
+            <form id="modalForm">
+                <div id="formFields">
+                    <!-- Los campos del formulario se generan dinámicamente -->
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Guardar</button>
+                    <button type="button" class="btn-secondary" id="btnCancelModal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

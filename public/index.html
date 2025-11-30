@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Hornito Express - Panadería</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container-header">
+            <div class="logo">
+                <h1>🍞 El Hornito Express</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" data-categoria="todas">Todos</a></li>
+                    <li><a href="#" data-categoria="1">Pan Dulce</a></li>
+                    <li><a href="#" data-categoria="2">Pan Salado</a></li>
+                    <li><a href="#" data-categoria="3">Pastelería</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <button id="btnLogin" class="btn-secondary">Iniciar Sesión</button>
+                <span id="userInfo" style="display: none;"></span>
+                <button id="btnLogout" style="display: none;" class="btn-secondary">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Pan Fresco Todos los Días</h2>
+            <p>Disfruta de nuestros productos artesanales recién horneados</p>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <main class="container">
+        <h2 class="section-title">Nuestros Productos</h2>
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar productos...">
+            <button id="btnSearch">🔍 Buscar</button>
+        </div>
+
+        <div id="productosContainer" class="productos-grid">
+            <!-- Los productos se cargarán aquí dinámicamente -->
+        </div>
+
+        <div id="noProductos" style="display: none; text-align: center; padding: 50px;">
+            <p>No se encontraron productos</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 El Hornito Express. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/tienda.js"></script>
+</body>
+</html>

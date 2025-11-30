@@ -1,0 +1,89 @@
+// ============================================
+// LOGIN.JS - Manejo de autenticación
+// ============================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    const loginForm = document.getElementById('loginForm');
+    const alertMessage = document.getElementById('alertMessage');
+    
+    // Event listener para el formulario
+    loginForm.addEventListener('submit', handleLogin);
+    
+    // Verificar si ya está logueado
+    const token = localStorage.getItem('token');
+    if (token) {
+        const userType = localStorage.getItem('userType');
+        if (userType === 'administrador') {
+            window.location.href = '/admin.html';
+        } else {
+            window.location.href = '/index.html';
+        }
+    }
+});
+
+// ============================================
+// FUNCIÓN DE LOGIN
+// ============================================
+async function handleLogin(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const alertMessage = document.getElementById('alertMessage');
+    
+    // Limpiar mensaje de alerta
+    alertMessage.style.display = 'none';
+    alertMessage.className = 'alert';
+    
+    try {
+        const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+            // Guardar token y tipo de usuario
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('userType', data.tipo_usuario);
+            localStorage.setItem('userId', data.id_usuario);
+            
+            // Mostrar mensaje de éxito
+            showMessage('Inicio de sesión exitoso. Redirigiendo...', 'success');
+            
+            // Redirigir según el tipo de usuario
+            setTimeout(() => {
+                if (data.tipo_usuario === 'administrador') {
+                    window.location.href = '/admin.html';
+                } else {
+                    window.location.href = '/index.html';
+                }
+            }, 1000);
+            
+        } else {
+            // Mostrar error
+            showMessage(data.message || 'Error al iniciar sesión', 'error');
+        }
+        
+    } catch (error) {
+        console.error('Error:', error);
+        showMessage('Error al conectar con el servidor', 'error');
+    }
+}
+
+// ============================================
+// FUNCIÓN PARA MOSTRAR MENSAJES
+// ============================================
+function showMessage(message, type) {
+    const alertMessage = document.getElementById('alertMessage');
+    alertMessage.textContent = message;
+    alertMessage.className = `alert alert-${type}`;
+    alertMessage.style.display = 'block';
+}
